@@ -19,7 +19,7 @@ public:
     }
 
     // Encapsulation
-    
+
     int &Balance_get()
     {
         return *balance_;

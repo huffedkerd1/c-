@@ -67,6 +67,29 @@ void User::set_Balance(int balance)
     Balance_ = balance;
 }
 
+int User::withdraw(int paisa)
+{
+    Balance_ -= paisa;
+if (paisa > Balance_ )
+{
+    std::cout << "Transition Incomplete";
+    return 0;
+}
+
+    return Balance_;
+    
+}
+
+int User::deposit(){
+
+    int new_paisa;
+    std:: cout << "ENTER AMOUNT TO DEPOSIT " << std:: endl;
+    std:: cin >> new_paisa;
+    Balance_ += new_paisa;
+
+    return Balance_;
+}
+
 User::~User()
 {
 }
@@ -82,12 +105,15 @@ int main()
     u1.set_Acc_num(34534526);
     u1.set_Balance(100000000);
 
+    u1.withdraw(12000);
+    u1.deposit();
+
     std::cout << "Your PIN is " << u1.get_PIN() << std::endl;
     std::cout << "Your Password is " << u1.get_Pass() << std::endl;
     std::cout << "Your Name is " << u1.get_name() << std::endl;
     std::cout << "Your Username is " << u1.get_Username() << std::endl;
     std::cout << "Your Account Number is " << u1.get_Acc_Num() << std::endl;
-    std::cout << "Your Balance is" << u1.get_Balance() << std::endl;
+    std::cout << "Your Balance is " << u1.get_Balance() << std::endl;
     
     return 0;
 }

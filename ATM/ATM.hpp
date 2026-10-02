@@ -1,6 +1,8 @@
 #include<iostream>
 #include<string>
 
+
+
 class User
 {
     private:
@@ -13,6 +15,10 @@ class User
     public:
     User(int PIN ,std::string Pass ,std::string Name ,std::string Username,int Acc_num,int Balance);
 
+
+    int withdraw(int paisa);
+
+    int deposit();
 
     int get_PIN();
 
@@ -41,3 +47,4 @@ class User
 
     ~User();
 };
+
