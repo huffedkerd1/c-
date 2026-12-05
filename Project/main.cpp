@@ -82,7 +82,7 @@ int getValidQuantity(){
     cout << "Enter Quantity of Medicine: ";
     cin >> temp_quan;
 
-    while (temp_quan <= 0){
+    while (temp_quan < 0){
         cout << "Enter a Valid Quantity!"<<endl;
 
         cout << "Enter Quantity of Medicine: ";
@@ -112,6 +112,7 @@ int addMedicines(int id[], string name[], float price[], int quantity[], string 
     cin >> expiry[count];
 
     count++;
+    cout << "Medicine Added Successfully!" <<endl;
 
     return count;
 }
@@ -258,7 +259,6 @@ int menu(int id[], string name[], float price[], int quantity[], string expiry[]
         switch(choice){
             case 1:
                 count = addMedicines(id, name, price, quantity, expiry, count);
-                cout << "Medicine Added Successfully!" <<endl;
                 break;
             case 2:
                 viewAllMedicines(id, name, price, quantity, expiry, count);
