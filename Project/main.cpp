@@ -491,6 +491,120 @@ void Dashboard(int id[], string name[], float price[], int quantity[], string ex
     cout << "==================================================\n";
 }
 
+void generateBill(int id[], string name[], float price[], int quantity[], string expiry[], int count){
+    string targetName;
+    int billCount = 0;
+    float grandTotal = 0;
+    int quantityCount;
+    bool choice = true;
+
+    int billID[MAX];
+    int billQuantity[MAX];
+    float billSubTotal[MAX];
+
+    int index_med = -1;
+
+    do{  
+        bool valid = true;
+        int index = -1;
+        
+        cout << "Enter Medicine Name: ";
+        getline(cin >> ws, targetName);
+    
+        for (int i = 0; i < count; ++i){
+            if (name[i] == targetName){
+                index = i;
+                break;
+            }
+        }
+    
+        if (index == -1){
+            cout << "Medicine Not Found!" <<endl;
+            valid = false;
+        }
+        else{
+            cout << "Medicine Found!" <<endl;
+        
+            cout << "Medicine Details: " <<endl;
+            cout << "Name: " << name[index] <<endl;
+            cout << "Price: " << price[index] <<endl;
+            cout << "Stock: " << quantity[index] <<endl;
+        
+            if (quantity[index] == 0){
+                cout << "Sorry we are out of stock!"<<endl;
+                valid = false;
+            }
+
+            if (valid){
+                int repeat = 0;
+                for (int i = 0; i < billCount; ++i){
+                    if (billID[i] == id[index]){
+                        repeat += billQuantity[i];
+                    }
+                }
+        
+                cout << "Enter Quantity: ";
+                cin >> quantityCount;
+                
+                if (quantityCount <= 0){
+                    cout << "Invalid Quantity!"<<endl;
+                    valid = false;
+                }
+                if (valid && repeat + quantityCount > quantity[index]){
+                    cout << "Insufficient Stock!"<<endl;
+                    valid = false;
+                }
+
+                if (valid){
+                    if (billCount >= MAX){
+                        cout << "Not Enough Space!"<<endl;
+                        return;
+                    }
+                    billID[billCount] = id[index];
+                    billQuantity[billCount] = quantityCount;
+                    billSubTotal[billCount] = price[index] * quantityCount;
+                
+                    billCount++;
+                }
+            }
+    
+        }
+                
+        cout << "Do you want to add more medicines?(1 = Yes, 0 = N0): ";
+        cin >> choice;
+    }while(choice);
+
+    if (billCount == 0){
+        cout << "No Valid Purchase!"<<endl;
+        return;
+    }
+
+    for (int i = 0; i < billCount; ++i){
+        grandTotal += billSubTotal[i];
+    }
+    
+    cout << "Customer Invoice:"<<endl;
+    for (int i = 0; i < billCount; ++i){   
+        index_med = findMedicineIndex(id, count, billID[i]);
+        
+        cout << "Medicine Name:"<<endl;
+        cout << name[index_med] <<endl;
+        cout << "Quantity:"<<endl;
+        cout << billQuantity[i];
+        cout << "Price:"<<endl;
+        cout << price[index_med]<<endl;
+        cout << "SubTotal:"<<endl;
+        cout << billSubTotal[i]<<endl;
+    }
+
+    cout << "Grand Total: " << grandTotal <<endl;
+    
+    for (int i = 0; i < billCount; ++i){
+        index_med = findMedicineIndex(id, count, billID[i]);
+        quantity[index_med] -= billQuantity[i];
+    }
+}
+
 int menu(int id[], string name[], float price[], int quantity[], string expiry[], int count){
 
     int choice;
