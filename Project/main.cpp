@@ -1,30 +1,3 @@
-/*
-Algorithms:
-    1. Linear Search: findMedicineIndex(), searchMedicineByName()
-    2. Bubble Sort: sortMedicineByPrice(), sortMedicineByName()
-    3. Array Traversal: viewAllMedicines(), Dashboard(), lowStockAlert(), outOfStock()
-    4. Array Shifting: deleteMedicine()
-    5. Maximum/Minimum Search: Dashboard()
-*/
-
-
-/*
-Concepts:
-    1. Lexicographical Comparison: sortMedicineByName()
-    2. Case-Sensitive Comparison: searchMedicineByName(), sortMedicineByName()
-    3. Exact Matching: findMedicineIndex(), searchMedicineByName()
-    4. Parallel Arrays: main(), addMedicines(), updateMedicine(), deleteMedicine()
-    5. Swapping: sortMedicineByPrice(), sortMedicineByName()
-    6. Array Traversal: viewAllMedicines(), Dashboard()
-    7. Array Shifting: deleteMedicine()
-    8. Counter Variable: count
-    9. Conditional Statements: CRUD Functions, Dashboard(), Alerts
-    10. Do-While Loop: menu()
-    11. Input Validation: getValidID(), getValidPrice(), getValidQuantity()
-    12. Maximum and Minimum: Dashboard()
-    13. Function Modularity: Entire Program
-*/
-
 #include <iostream>
 #include <string>
 
@@ -34,29 +7,25 @@ const int MAX = 500;
 
 // Find Medicine Index
 int findMedicineIndex(int id[], int count, int targetID){
-    int index = -1;
-
     for (int i = 0; i < count; ++i){
         if (targetID == id[i]){
-            index = i;
-            break;
+            return i;
         }
     }
-
-    return index;
+    return -1;
 }
 
 // Display Specific Medicine detail through index
 void displayMedicines(int id[], string name[], float price[], int quantity[], string expiry[], int idx){
-    cout << "\n----------------------------------------\n";
-    cout << "             MEDICINE DETAILS           \n";
-    cout << "----------------------------------------\n";
-    cout << "Medicine ID       : " << id[idx] << endl;
-    cout << "Medicine Name     : " << name[idx] << endl;
-    cout << "Medicine Price    : Rs. " << price[idx] << endl;
-    cout << "Medicine Quantity : " << quantity[idx] << endl;
-    cout << "Expiry Date       : " << expiry[idx] << endl;
-    cout << "----------------------------------------\n";
+    cout << "\n----------------------------------------\n"
+         << "             MEDICINE DETAILS           \n"
+         << "----------------------------------------\n"
+         << "Medicine ID       : " << id[idx] << endl
+         << "Medicine Name     : " << name[idx] << endl
+         << "Medicine Price    : Rs. " << price[idx] << endl
+         << "Medicine Quantity : " << quantity[idx] << endl
+         << "Expiry Date       : " << expiry[idx] << endl
+         << "----------------------------------------\n";
 }
 
 int getValidID(int id[], int count, int currentIndex){
@@ -66,7 +35,7 @@ int getValidID(int id[], int count, int currentIndex){
     cin >> temp_id;
     int index = findMedicineIndex(id, count, temp_id);
 
-    while (index != -1 && index != currentIndex){  
+    while (index != -1 && index != currentIndex){
         cout << "\n[!] ID Already Exists!\n";
 
         cout << "Enter Medicine ID: ";
@@ -114,7 +83,7 @@ int addMedicines(int id[], string name[], float price[], int quantity[], string 
     cout << "             ADD NEW MEDICINE           \n";
     cout << "========================================\n";
 
-    if (count >=MAX){
+    if (count >= MAX){
         cout << "\n[!] Not Enough Free Space!\n";
         return count;
     }
@@ -138,27 +107,31 @@ int addMedicines(int id[], string name[], float price[], int quantity[], string 
     return count;
 }
 
+// restock
+void restockMedicine(int id[], string name[], int quantity[], int count){
+    int targetID, extra;
 
-// Searching Medicine
-void searchMedicine(int id[], string name[], float price[], int quantity[], string expiry[], int count){
-
-    int targetID;
-
-    cout << "\n========================================\n";
-    cout << "             SEARCH MEDICINE            \n";
-    cout << "========================================\n";
-
-    cout << "Enter Medicine ID to Search: ";
+    cout << "\n===== RESTOCK MEDICINE =====\n";
+    cout << "Enter Medicine ID: ";
     cin >> targetID;
 
     int index = findMedicineIndex(id, count, targetID);
 
-    if (index != -1){
-        displayMedicines(id, name, price, quantity, expiry, index);
-    }
-    else {
+    if (index == -1){
         cout << "\n[!] Medicine Not Found!\n";
+        return;
     }
+
+    cout << name[index] << " (Current Stock: " << quantity[index] << ")\n";
+    cout << "Enter Quantity to Add: ";
+    cin >> extra;
+
+    if (extra <= 0){
+        cout << "\n[!] Invalid Quantity!\n";
+        return;
+    }
+    quantity[index] += extra;
+    cout << "\n[+] Restocked! New Stock: " << quantity[index] << endl;
 }
 
 // View All Medicines
@@ -170,10 +143,10 @@ void viewAllMedicines(int id[], string name[], float price[], int quantity[], st
     if (count == 0){
         cout << "\n[INFO] No Medicine Found!\n";
         cout << "========================================\n";
-        return ;
+        return;
     }
 
-    for (int i = 0; i <= count - 1; ++i){
+    for (int i = 0; i < count; ++i){
         displayMedicines(id, name, price, quantity, expiry, i);
     }
 }
@@ -195,7 +168,6 @@ void updateMedicine(int id[], string name[], float price[], int quantity[], stri
     if (index != -1){
 
         int choice;
-        string temp_str;
 
         cout << "\nSelect Field to Update:\n";
         cout << "----------------------------------------\n";
@@ -214,8 +186,7 @@ void updateMedicine(int id[], string name[], float price[], int quantity[], stri
                 break;
             case 2:
                 cout << "\nEnter New Medicine Name: ";
-                getline(cin >> ws, temp_str);
-                name[index] = temp_str;
+                getline(cin >> ws, name[index]);
                 break;
             case 3:
                 price[index] = getValidPrice();
@@ -225,8 +196,7 @@ void updateMedicine(int id[], string name[], float price[], int quantity[], stri
                 break;
             case 5:
                 cout << "\nEnter New Expiry Date: ";
-                cin >> temp_str;
-                expiry[index] = temp_str;
+                cin >> expiry[index];
                 break;
             default:
                 cout << "\n[!] Invalid Choice!\n";
@@ -339,10 +309,29 @@ void searchMedicineByName(int id[], string name[], float price[], int quantity[]
     cout << "========================================\n";
 }
 
+void swapMedicines(int id[], string name[], float price[], int quantity[], string expiry[], int first, int second){
+    int temp_id = id[first];
+    id[first] = id[second];
+    id[second] = temp_id;
+
+    string temp_name = name[first];
+    name[first] = name[second];
+    name[second] = temp_name;
+
+    float temp_price = price[first];
+    price[first] = price[second];
+    price[second] = temp_price;
+
+    int temp_quan = quantity[first];
+    quantity[first] = quantity[second];
+    quantity[second] = temp_quan;
+
+    string temp_exp = expiry[first];
+    expiry[first] = expiry[second];
+    expiry[second] = temp_exp;
+}
+
 void sortMedicineByPrice(int id[], string name[], float price[], int quantity[], string expiry[], int count){
-    float temp_price;
-    int temp_id, temp_quan;
-    string temp_name, temp_exp;
 
     cout << "\n========================================\n";
     cout << "          SORT MEDICINES BY PRICE       \n";
@@ -351,26 +340,7 @@ void sortMedicineByPrice(int id[], string name[], float price[], int quantity[],
     for (int i = 0; i < count - 1; ++i){
         for (int j = 0; j < count - i - 1; ++j){
             if (price[j] > price[j + 1]){
-
-                temp_id = id[j];
-                id[j] = id[j+1];
-                id[j+1] = temp_id;
-
-                temp_name = name[j];
-                name[j] = name[j+1];
-                name[j+1] = temp_name;
-
-                temp_price = price[j];
-                price[j] = price[j+1];
-                price[j+1] = temp_price;
-
-                temp_quan = quantity[j];
-                quantity[j] = quantity[j+1];
-                quantity[j+1] = temp_quan;
-
-                temp_exp = expiry[j];
-                expiry[j] = expiry[j+1];
-                expiry[j+1] = temp_exp;
+                swapMedicines(id, name, price, quantity, expiry, j, j + 1);
             }
         }
     }
@@ -380,9 +350,6 @@ void sortMedicineByPrice(int id[], string name[], float price[], int quantity[],
 }
 
 void sortMedicineByName(int id[], string name[], float price[], int quantity[], string expiry[], int count){
-    float temp_price;
-    int temp_id, temp_quan;
-    string temp_name, temp_exp;
 
     cout << "\n========================================\n";
     cout << "          SORT MEDICINES BY NAME        \n";
@@ -392,26 +359,7 @@ void sortMedicineByName(int id[], string name[], float price[], int quantity[], 
     for (int i = 0; i < count - 1; ++i){
         for (int j = 0; j < count - i - 1; ++j){
             if (name[j] > name[j + 1]){
-
-                temp_id = id[j];
-                id[j] = id[j+1];
-                id[j+1] = temp_id;
-
-                temp_name = name[j];
-                name[j] = name[j+1];
-                name[j+1] = temp_name;
-
-                temp_price = price[j];
-                price[j] = price[j+1];
-                price[j+1] = temp_price;
-
-                temp_quan = quantity[j];
-                quantity[j] = quantity[j+1];
-                quantity[j+1] = temp_quan;
-
-                temp_exp = expiry[j];
-                expiry[j] = expiry[j+1];
-                expiry[j+1] = temp_exp;
+                swapMedicines(id, name, price, quantity, expiry, j, j + 1);
             }
         }
     }
@@ -448,13 +396,12 @@ void Dashboard(int id[], string name[], float price[], int quantity[], string ex
 
         totalStock += quantity[i];
         totalValue += price[i] * quantity[i];
-    }
 
-    for (int i = 1; i < count; ++i){
         if (price[i] > maxPrice){
             maxPrice = price[i];
             maxIndex = i;
         }
+
         if (price[i] < minPrice){
             minPrice = price[i];
             minIndex = i;
@@ -469,14 +416,14 @@ void Dashboard(int id[], string name[], float price[], int quantity[], string ex
 
     cout << "\n--------------- INVENTORY SUMMARY ---------------\n";
 
-    cout << "Total Medicine Records : " << totalMedicines << endl;
-    cout << "Total Stock Units      : " << totalStock << endl;
-    cout << "Total Inventory Value  : Rs. " << totalValue << endl;
+    cout << "Total Medicine Records : " << totalMedicines << endl
+         << "Total Stock Units      : " << totalStock << endl
+         << "Total Inventory Value  : Rs. " << totalValue << endl;
 
     cout << "\n------------------- STOCK ALERTS -----------------\n";
 
-    cout << "Low Stock Medicines    : " << lowStockCount << endl;
-    cout << "Out of Stock Medicines : " << outOfStockCount << endl;
+    cout << "Low Stock Medicines    : " << lowStockCount << endl
+         << "Out of Stock Medicines : " << outOfStockCount << endl;
 
     cout << "\n--------------- PRICE INFORMATION ----------------\n";
 
@@ -492,6 +439,12 @@ void Dashboard(int id[], string name[], float price[], int quantity[], string ex
 }
 
 void generateBill(int id[], string name[], float price[], int quantity[], string expiry[], int count){
+
+    if (count == 0){
+        cout << "\n[INFO] Inventory Empty! No Medicines Available.\n";
+        return;
+    }
+
     string targetName;
     int billCount = 0;
     float grandTotal = 0;
@@ -504,34 +457,34 @@ void generateBill(int id[], string name[], float price[], int quantity[], string
 
     int index_med = -1;
 
-    do{  
+    do{
         bool valid = true;
         int index = -1;
-        
+
         cout << "Enter Medicine Name: ";
         getline(cin >> ws, targetName);
-    
+
         for (int i = 0; i < count; ++i){
             if (name[i] == targetName){
                 index = i;
                 break;
             }
         }
-    
+
         if (index == -1){
-            cout << "Medicine Not Found!" <<endl;
+            cout << "Medicine Not Found!" << endl;
             valid = false;
         }
         else{
-            cout << "Medicine Found!" <<endl;
-        
-            cout << "Medicine Details: " <<endl;
-            cout << "Name: " << name[index] <<endl;
-            cout << "Price: " << price[index] <<endl;
-            cout << "Stock: " << quantity[index] <<endl;
-        
-            if (quantity[index] == 0){
-                cout << "Sorry we are out of stock!"<<endl;
+            cout << "Medicine Found!" << endl;
+
+            cout << "Medicine Details: " << endl;
+            cout << "Name: " << name[index] << endl;
+            cout << "Price: " << price[index] << endl;
+            cout << "Stock: " << quantity[index] << endl;
+
+            if (quantity[index] <= 0){
+                cout << "Sorry we are out of stock!" << endl;
                 valid = false;
             }
 
@@ -542,63 +495,65 @@ void generateBill(int id[], string name[], float price[], int quantity[], string
                         repeat += billQuantity[i];
                     }
                 }
-        
+
                 cout << "Enter Quantity: ";
                 cin >> quantityCount;
-                
+
                 if (quantityCount <= 0){
-                    cout << "Invalid Quantity!"<<endl;
+                    cout << "Invalid Quantity!" << endl;
                     valid = false;
                 }
                 if (valid && repeat + quantityCount > quantity[index]){
-                    cout << "Insufficient Stock!"<<endl;
+                    cout << "Insufficient Stock!" << endl;
                     valid = false;
                 }
 
                 if (valid){
                     if (billCount >= MAX){
-                        cout << "Not Enough Space!"<<endl;
+                        cout << "Not Enough Space!" << endl;
                         return;
                     }
+
                     billID[billCount] = id[index];
                     billQuantity[billCount] = quantityCount;
                     billSubTotal[billCount] = price[index] * quantityCount;
-                
+
                     billCount++;
                 }
             }
-    
         }
-                
-        cout << "Do you want to add more medicines?(1 = Yes, 0 = N0): ";
+
+        cout << "Do you want to add more medicines? (1 = Yes, 0 = No): ";
         cin >> choice;
+
     }while(choice);
 
     if (billCount == 0){
-        cout << "No Valid Purchase!"<<endl;
+        cout << "No Valid Purchase!" << endl;
         return;
     }
 
     for (int i = 0; i < billCount; ++i){
         grandTotal += billSubTotal[i];
     }
-    
-    cout << "Customer Invoice:"<<endl;
-    for (int i = 0; i < billCount; ++i){   
+
+    cout << "Customer Invoice:" << endl;
+
+    for (int i = 0; i < billCount; ++i){
         index_med = findMedicineIndex(id, count, billID[i]);
-        
-        cout << "Medicine Name:"<<endl;
-        cout << name[index_med] <<endl;
-        cout << "Quantity:"<<endl;
+
+        cout << "Medicine Name:" << endl;
+        cout << name[index_med] << endl;
+        cout << "Quantity:" << endl;
         cout << billQuantity[i];
-        cout << "Price:"<<endl;
-        cout << price[index_med]<<endl;
-        cout << "SubTotal:"<<endl;
-        cout << billSubTotal[i]<<endl;
+        cout << "Price:" << endl;
+        cout << price[index_med] << endl;
+        cout << "SubTotal:" << endl;
+        cout << billSubTotal[i] << endl;
     }
 
-    cout << "Grand Total: " << grandTotal <<endl;
-    
+    cout << "Grand Total: " << grandTotal << endl;
+
     for (int i = 0; i < billCount; ++i){
         index_med = findMedicineIndex(id, count, billID[i]);
         quantity[index_med] -= billQuantity[i];
@@ -621,13 +576,14 @@ int menu(int id[], string name[], float price[], int quantity[], string expiry[]
         cout << "\n";
         cout << "       [1]   Add New Medicine                       \n";
         cout << "       [2]   View All Medicines                     \n";
-        cout << "       [3]   Search Medicine                        \n";
+        cout << "       [3]   Restock Medicine                       \n";
         cout << "       [4]   Update Medicine                        \n";
         cout << "       [5]   Delete Medicine                        \n";
         cout << "       [6]   Sort Medicines by Price                \n";
         cout << "       [7]   Sort Medicines by Name                 \n";
         cout << "       [8]   Search Medicines by Name               \n";
         cout << "       [9]   Check Low Stock                        \n";
+        cout << "       [10] Generate Customer Bill                  \n";
         cout << "\n";
         cout << "----------------------------------------------------\n";
         cout << "       [0]   Exit PHARMAX                            \n";
@@ -644,7 +600,7 @@ int menu(int id[], string name[], float price[], int quantity[], string expiry[]
                 viewAllMedicines(id, name, price, quantity, expiry, count);
                 break;
             case 3:
-                searchMedicine(id, name, price, quantity, expiry, count);
+                restockMedicine(id, name, quantity, count);
                 break;
             case 4:
                 updateMedicine(id, name, price, quantity, expiry, count);
@@ -664,6 +620,9 @@ int menu(int id[], string name[], float price[], int quantity[], string expiry[]
             case 9:
                 lowStockAlert(id, name, price, quantity, expiry, count);
                 break;
+            case 10:
+                generateBill(id, name, price, quantity, expiry, count);
+                break;
 
             case 0:
                 cout << "\n========================================\n";
@@ -674,7 +633,6 @@ int menu(int id[], string name[], float price[], int quantity[], string expiry[]
                 cout << "\n[!] Invalid Choice! Please Try Again.\n";
                 break;
         }
-
 
     }while(choice != 0);
 
@@ -693,7 +651,6 @@ int main(){
     cout << "           PHARMACY MANAGEMENT SYSTEM               \n";
     cout << "                                                    \n";
     cout << "====================================================\n";
-
 
     count = menu(id, name, price, quantity, expiry, count);
 
